@@ -1,0 +1,313 @@
+/* The skills sidebar and the context tray (docs/plans/completed/plan-context-tray.md).
+   Uses the tokens from styles.css, which loads first. */
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.eyebrow {
+  margin: 0;
+  font-size: 12px; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.side {
+  flex: 0 0 300px;
+  display: flex; flex-direction: column; gap: 12px;
+  min-height: 0;
+  padding: 16px 12px max(16px, env(safe-area-inset-bottom));
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+}
+.app[data-sidebar-hidden="true"] .side { display: none; }
+.side-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px; }
+.tabs {
+  flex: 1 1 auto;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--ground);
+  border: 1px solid var(--line);
+}
+.tab {
+  height: 36px;
+  border-radius: 8px; border: none;
+  background: transparent; color: var(--ink-dim);
+  font-size: 14px; font-weight: 500;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.tab[aria-pressed="true"] { background: var(--line); color: var(--ink); }
+.tab-skills, .tab-files { display: flex; flex-direction: column; gap: 8px; min-height: 0; flex: 1 1 auto; }
+.app:not([data-tab="files"]) .tab-files,
+.app[data-tab="files"] .tab-skills { display: none; }
+.root-pick { display: flex; align-items: center; gap: 10px; padding: 0 4px; }
+.root-pick select {
+  flex: 1 1 auto; min-width: 0;
+  height: 36px; padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--edge);
+  background: var(--ground); color: var(--ink);
+  font-family: var(--mono); font-size: 13px;
+}
+.file-list {
+  flex: 1 1 auto; min-height: 0;
+  max-height: calc(100dvh - 300px);
+  overflow-y: auto;
+  display: flex; flex-direction: column; gap: 1px;
+}
+.row {
+  flex: none;
+  display: flex; align-items: center; gap: 2px;
+  padding-left: calc(var(--depth, 0) * 16px);
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+.row[data-added="true"] { background: var(--control); border-color: var(--edge-strong); }
+.row-main {
+  flex: 1 1 auto; min-width: 0;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 8px; border: none;
+  background: transparent; color: var(--ink-mute);
+  font-family: var(--mono); font-size: 13px;
+  text-align: left;
+  display: flex; align-items: center; gap: 8px;
+}
+.row-main:hover:not(:disabled) { background: var(--surface); }
+.row[data-added="true"] .row-main { color: var(--ink); }
+.row-chev { flex: none; color: var(--ink-faint); transition: transform 0.15s; }
+.row-main[aria-expanded="true"] .row-chev { transform: rotate(90deg); }
+.row[data-kind="file"] .row-chev { visibility: hidden; }
+.row-folder, .row-doc { flex: none; display: flex; color: var(--ink-dim); }
+.row[data-kind="file"] .row-folder, .row[data-kind="dir"] .row-doc { display: none; }
+.row[data-added="true"] .row-doc, .row[data-added="true"] .row-folder { color: var(--amber); }
+.row-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row-tag { flex: none; font-family: var(--sans); font-size: 12px; color: var(--ink); }
+/* A folder's own pick button: tapping the row opens it, "+" adds it as a place. */
+.row-add {
+  flex: none;
+  width: 36px; height: 36px;
+  border-radius: 8px; border: none;
+  background: transparent; color: var(--ink-dim);
+  display: flex; align-items: center; justify-content: center;
+}
+.row-add:hover:not(:disabled) { background: var(--surface); color: var(--ink); }
+.row-add[aria-pressed="true"] { color: var(--amber); transform: rotate(45deg); }
+.side-actions { display: flex; gap: 8px; }
+.icon-btn.small { width: 36px; height: 36px; border-radius: 10px; }
+.icon-btn[aria-busy="true"] svg { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.search { position: relative; display: block; }
+.search svg { position: absolute; left: 12px; top: 14px; color: var(--ink-faint); }
+.search input {
+  width: 100%; height: 44px;
+  padding: 0 12px 0 36px;
+  border-radius: 10px;
+  border: 1px solid var(--edge);
+  background: var(--ground);
+  color: var(--ink);
+  font: inherit; font-size: 16px;
+}
+.search input::placeholder { color: var(--ink-faint); }
+.side-source { padding: 4px 4px 0; }
+.side-note { margin: 0; padding: 8px 4px; font-size: 14px; color: var(--ink-dim); }
+.skill-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: calc(100dvh - 260px);
+  overflow-y: auto;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.skill {
+  /* A flex column would squeeze rows to their minimum and overlap them. */
+  flex: none;
+  width: 100%; min-height: 56px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.skill:hover:not(:disabled) { background: var(--surface); }
+.skill[aria-pressed="true"] { background: var(--control); border-color: var(--edge-strong); }
+.skill-ic {
+  flex: none;
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: var(--control);
+  color: var(--ink-dim);
+  display: flex; align-items: center; justify-content: center;
+}
+.skill[aria-pressed="true"] .skill-ic { color: var(--amber); }
+.skill-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.skill-name { font-family: var(--mono); font-size: 13px; font-weight: 500; }
+.skill-desc {
+  font-size: 13px; line-height: 1.4; color: var(--ink-dim);
+  /* Long descriptions stop at two lines; the full text is the button's title. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.skill-tag { flex: none; padding-top: 6px; font-size: 12px; color: var(--ink); }
+
+.tray {
+  width: 100%; max-width: 560px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px dashed var(--edge);
+  background: var(--panel);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.app[data-tray-empty="false"] .tray { border-color: #4a4b44; }
+.tray-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.linkbtn {
+  height: 28px; padding: 0 8px;
+  border-radius: 6px; border: none;
+  background: transparent; color: var(--ink-mute);
+  font-size: 12px;
+}
+.tray-empty, .tray-note { margin: 0; font-size: 14px; color: var(--ink-faint); }
+.tray-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tray-chips:empty { display: none; }
+.tray-chip {
+  height: 32px;
+  padding: 0 4px 0 10px;
+  border-radius: 999px;
+  background: var(--control);
+  border: 1px solid var(--edge-strong);
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--mono); font-size: 12px;
+}
+.chip-ic { display: flex; color: var(--amber); }
+.chip-ic-file { color: var(--ink-mute); }
+.chip-ic-folder { color: var(--ink-mute); }
+.chip-ic-upload { color: var(--ink-mute); }
+.tray-chip:not([data-kind="skill"]) .chip-ic-skill,
+.tray-chip:not([data-kind="file"]) .chip-ic-file,
+.tray-chip:not([data-kind="upload"]) .chip-ic-upload,
+.tray-chip:not([data-kind="folder"]) .chip-ic-folder { display: none; }
+
+/* An upload is a copy on the bridge, not the live file a `file` chip names,
+   so it reads differently: dashed while it is still going, struck through
+   when it will not arrive. `--sent` is written through the CSSOM, never a
+   `style` attribute, which the page's CSP forbids. */
+.tray-chip[data-kind="upload"] { border-style: dashed; }
+.tray-chip[data-kind="upload"][data-status="stored"] { border-style: solid; }
+.tray-chip[data-kind="upload"][data-status="failed"] {
+  border-color: var(--edge-strong);
+  color: var(--ink-dim);
+}
+.tray-chip[data-kind="upload"][data-status="failed"] .tray-chip-name { text-decoration: line-through; }
+/* The bar sits under the name rather than beside it, so a chip does not jump
+   in width as the percentage changes. */
+.tray-chip[data-kind="upload"] .chip-bar {
+  position: absolute; left: 0; bottom: 0;
+  height: 2px; width: calc(var(--sent, 0) * 1%);
+  background: var(--amber);
+  transition: width 120ms linear;
+}
+.tray-chip[data-kind="upload"] { position: relative; overflow: hidden; }
+.tray-chip:not([data-kind="upload"]) .chip-bar,
+.tray-chip[data-status="stored"] .chip-bar,
+.tray-chip[data-status="failed"] .chip-bar { display: none; }
+.tray-chip button {
+  width: 28px; height: 28px;
+  border-radius: 50%; border: none;
+  background: transparent; color: var(--ink-dim);
+  display: flex; align-items: center; justify-content: center;
+}
+.entry-skills { display: flex; flex-wrap: wrap; gap: 6px; }
+.entry-chip {
+  height: 24px; padding: 0 8px;
+  border-radius: 6px;
+  background: var(--control);
+  border: 1px solid #2e2f29;
+  display: inline-flex; align-items: center;
+  font-family: var(--mono); font-size: 11px;
+  color: var(--amber);
+}
+.entry-file { color: var(--ink-mute); }
+/* A sent upload, as the tray drew it: a copy the bridge holds, not the live
+   file an `entry-file` names. Dashed, as the tray chip is while it travels. */
+.entry-upload { color: var(--ink-mute); border-style: dashed; }
+.composer-context {
+  margin: 0;
+  display: flex; align-items: center; gap: 6px;
+  font-family: var(--mono); font-size: 12px;
+  color: var(--amber);
+  overflow-wrap: anywhere;
+}
+.sidebar-btn, .side-close, .composer-skills { display: none; }
+.sheet-backdrop, .sheet-grip, .sheet-tray { display: none; }
+
+/* Phones: the sidebar is a sheet over the stage, like the transcript; the tray
+   shows only once something is in it */
+
+@media (max-width: 899px) {
+  .sidebar-btn, .side-close, .composer-skills { display: flex; }
+  .composer-skills { background: var(--control); color: var(--amber); }
+
+  /* Slice 3: the context panel slides up from the bottom, over a dimmed page.
+     Stacks above the transcript sheet, which can open it too. */
+  .app[data-sidebar-hidden="true"] .side,
+  .side {
+    display: flex;
+    position: fixed; left: 0; right: 0; bottom: 0;
+    height: min(78dvh, 720px);
+    z-index: 12;
+    border-right: none;
+    border-top: 1px solid var(--edge);
+    border-radius: 20px 20px 0 0;
+    padding-top: 4px;
+    box-shadow: 0 -12px 40px rgb(0 0 0 / 0.45);
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.28s;
+  }
+  .app[data-sidebar-open="true"] .side { transform: none; visibility: visible; }
+  .sheet-backdrop {
+    display: block;
+    position: fixed; inset: 0;
+    z-index: 11;
+    background: rgb(0 0 0 / 0.5);
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.28s, visibility 0.28s;
+  }
+  .app[data-sidebar-open="true"] .sheet-backdrop { opacity: 1; visibility: visible; }
+  html:has(.app[data-sidebar-open="true"]) body { overflow: hidden; }
+  .sheet-grip { display: flex; justify-content: center; padding: 6px 0 2px; touch-action: none; }
+  .sheet-grip span { width: 40px; height: 5px; border-radius: 3px; background: var(--edge-strong); }
+  .side-head { touch-action: pan-x; }
+  .skill-list, .file-list { max-height: none; }
+  .sheet-tray {
+    flex: none;
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 10px 4px 0;
+    border-top: 1px solid var(--line);
+  }
+  .sheet-tray .tray-chips { max-height: 84px; overflow-y: auto; }
+  .app[data-tray-empty="true"] .tray { display: none; }
+}
+
+/* What the backend declares it can do (`capabilities` in `hello.ack`, mapped to
+   `data-context` by `contextMode` in context_view.js). A Skills tab on a backend
+   that lists no skills, or a Files tab with no roots, could never hold anything,
+   so the page does not offer it. Last in the file deliberately: these rules must
+   outrank the phone sheet's own `.side { display: flex }` above. */
+.app[data-context="skills"] .tabs,
+.app[data-context="files"] .tabs { grid-template-columns: minmax(0, 1fr); }
+.app[data-context="skills"] [data-role="tab-files"],
+.app[data-context="files"] [data-role="tab-skills"] { display: none; }
+.app[data-context="none"] .side,
+.app[data-context="none"] .sheet-backdrop,
+.app[data-context="none"] .sidebar-btn,
+.app[data-context="none"] .composer-skills,
+.app[data-context="none"] [data-role="sidebar-toggle"],
+.app[data-context="none"] .tray { display: none; }
+
+/* While a drag carrying files is over the composer. */
+.composer[data-dropping] {
+  outline: 2px dashed var(--amber);
+  outline-offset: -4px;
+}

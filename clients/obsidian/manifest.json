@@ -1,0 +1,9 @@
+{
+  "id": "onprem-jarvis-voice",
+  "name": "OnPrem Jarvis",
+  "version": "0.0.21",
+  "minAppVersion": "1.5.0",
+  "description": "Talk to your onprem-jarvis bridge from Obsidian: voice and text turns, spoken replies.",
+  "author": "onprem-jarvis contributors",
+  "isDesktopOnly": false
+}

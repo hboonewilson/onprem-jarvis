@@ -1,0 +1,9 @@
+[
+  {"name":"short","text":"Paris is the capital of France."},
+  {"name":"uneven_no_clause","text":"The sky looks blue because of scattered light. Sunlight contains many colors and the tiny molecules in the atmosphere scatter the shorter blue wavelengths more strongly than the longer red wavelengths so more blue light reaches your eyes from every direction."},
+  {"name":"uneven_with_clauses","text":"The sky looks blue because of scattered light. Sunlight contains many colors, and the tiny molecules in the atmosphere scatter the shorter blue wavelengths more strongly than the longer red wavelengths, so more blue light reaches your eyes from every direction."},
+  {"name":"known_runaway","text":"The review was October 15, 2026."},
+  {"name":"date_control","text":"The meeting was October 15, 2026."},
+  {"name":"long_first","text":"Sunlight contains many colors and the tiny molecules in the atmosphere scatter the shorter blue wavelengths more strongly than the longer red wavelengths so more blue light reaches your eyes from every direction. That is why the sky looks blue."},
+  {"name":"acknowledgement","text":"Sure. Sunlight contains many colors and the tiny molecules in the atmosphere scatter the shorter blue wavelengths more strongly than the longer red wavelengths so more blue light reaches your eyes from every direction."}
+]

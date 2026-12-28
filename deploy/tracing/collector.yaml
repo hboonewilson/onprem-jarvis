@@ -1,0 +1,77 @@
+# The OpenTelemetry Collector: one endpoint everything sends traces to.
+#
+# The bridge and the speech service are already instrumented (`@traced`,
+# `core/observability.py`), but every span was discarded until this existed,
+# because `OTEL_EXPORTER_OTLP_ENDPOINT` was set nowhere. This file is what
+# gives those spans somewhere to go.
+#
+# Why a collector and not just Jaeger, which also speaks OTLP:
+#
+#   1. A browser can send to it. Jaeger serves no CORS headers, so a page on
+#      a `tailscale serve` origin cannot post spans to it directly. The
+#      collector can, and `web/` may not use the OpenTelemetry browser SDK
+#      (npm, a bundler) under `ARCHITECTURE.md` §5, so whatever the page sends
+#      it will send by hand to this endpoint.
+#   2. Two senders, two hosts. The bridge runs on a relay host and the speech
+#      service on the GPU host, so one address to point both at is worth a
+#      moving part.
+#   3. The backend can change without touching either sender.
+#
+# Everything binds host loopback, like every other service in this project.
+# Export across the tailnet goes through `tailscale serve`, never a LAN bind.
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 127.0.0.1:4317
+      http:
+        endpoint: 127.0.0.1:4318
+        # For a browser posting spans later. `allowed_origins` must name the
+        # page's real origin: a `tailscale serve` hostname is not a wildcard
+        # match, and `*` is refused with credentials.
+        cors:
+          allowed_origins:
+            - https://*.ts.net
+          allowed_headers:
+            - traceparent
+            - tracestate
+            - content-type
+
+processors:
+  # Spans leave in batches rather than one request each. A phone on a slow
+  # link is the reason this matters.
+  batch:
+    timeout: 5s
+    send_batch_size: 512
+  # A span from a phone can arrive long after the turn. Without a limit a
+  # backlog becomes memory, and this runs beside the bridge.
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 192
+    spike_limit_mib: 48
+
+exporters:
+  otlp/jaeger:
+    endpoint: 127.0.0.1:14317
+    tls:
+      insecure: true
+
+service:
+  # The collector's own health, on loopback. `docker compose ps` only says the
+  # process is up; this says it is ready to receive.
+  extensions:
+    - health_check
+  pipelines:
+    traces:
+      receivers: [otlp]
+      # memory_limiter goes first, so it can refuse work before batching it.
+      processors: [memory_limiter, batch]
+      exporters: [otlp/jaeger]
+  telemetry:
+    logs:
+      level: info
+
+extensions:
+  health_check:
+    endpoint: 127.0.0.1:13133

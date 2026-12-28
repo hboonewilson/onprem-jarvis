@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Minimal client</title>
+    <style>
+      body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+      form { display: flex; gap: 0.5rem; }
+      input { flex: 1; font: inherit; padding: 0.4rem; }
+      #reply { white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <!-- The client core's smallest shell (minimal.js). Served by the bridge at /core/example/minimal.html. -->
+    <p>Phase: <strong id="phase">offline</strong></p>
+    <form id="form">
+      <input id="text" autocomplete="off" placeholder="Say something" />
+      <button id="send" disabled>Send</button>
+    </form>
+    <p id="reply"></p>
+    <script type="module">
+      import { browserPlatform } from "../index.js";
+      import { startMinimal } from "./minimal.js";
+
+      const $ = (id) => document.getElementById(id);
+      const shell = startMinimal({
+        bridgeUrl: location.origin,
+        platform: browserPlatform(window),
+        show: ({ phase, canSend, reply }) => {
+          $("phase").textContent = phase;
+          $("send").disabled = !canSend;
+          $("reply").textContent = reply ?? "";
+        },
+      });
+      $("form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        shell.send($("text").value);
+        $("text").value = "";
+      });
+    </script>
+  </body>
+</html>

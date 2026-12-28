@@ -1,0 +1,84 @@
+/* Past sessions (plan-persistent-turns, slice 3): the list and banner in the
+   transcript panel. Loaded after styles.css, whose tokens it uses. */
+
+.panel-actions { display: flex; align-items: center; gap: 8px; }
+.past-toggle {
+  height: 32px;
+  padding: 0 12px 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--edge);
+  background: transparent;
+  color: var(--ink-mute);
+  font-size: 13px; font-weight: 500;
+  display: flex; align-items: center; gap: 6px;
+}
+.past-toggle:hover { background: var(--surface); }
+.past-toggle .ic-back,
+.past-toggle[aria-expanded="true"] .ic-history { display: none; }
+.past-toggle[aria-expanded="true"] .ic-back { display: block; }
+.past-toggle[aria-expanded="true"] { border-color: var(--edge-strong); color: var(--ink); }
+.past-note { margin: 0; padding: 16px 24px 0; font-size: 14px; color: var(--ink-dim); }
+.past-list {
+  flex: 1 1 auto;
+  margin: 0; padding: 8px 12px 24px;
+  list-style: none;
+  overflow-y: auto;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.past-day { padding: 16px 12px 6px; }
+.past-item {
+  /* A flex column would squeeze rows to their minimum and overlap them. */
+  flex: none;
+  width: 100%; min-height: 56px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  display: flex; align-items: center; gap: 12px;
+}
+.past-item:hover, .past-item:focus-visible { background: var(--surface); }
+.past-item[aria-current="true"] { background: var(--control); border-color: var(--edge-strong); }
+.past-ic {
+  flex: none;
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: var(--control);
+  color: var(--ink-dim);
+  display: flex; align-items: center; justify-content: center;
+}
+.past-item[aria-current="true"] .past-ic { color: var(--amber); }
+.past-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.past-title {
+  font-size: 14px; font-weight: 500; line-height: 1.4;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.past-meta { font-family: var(--mono); font-size: 12px; color: var(--ink-dim); }
+.past-now {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(242, 181, 68, 0.12);
+  color: var(--amber);
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.past-banner {
+  margin: 16px 24px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px dashed var(--edge);
+  background: var(--surface);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.past-banner p { margin: 0; }
+.past-banner-title {
+  font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--ink);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.past-banner-note { font-size: 13px; color: var(--ink-dim); }

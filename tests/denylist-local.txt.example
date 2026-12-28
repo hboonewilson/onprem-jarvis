@@ -1,0 +1,23 @@
+# Extra denylist patterns for tests/unit/test_no_identifying_strings.py.
+#
+# Copy this to tests/denylist-local.txt and fill it in. That file is
+# gitignored on purpose: it holds the literal names — machines, accounts,
+# a vault, a tailnet — that have no recognizable shape and so cannot be
+# matched structurally. Keeping them untracked is the point; a denylist
+# committed to a public repository publishes the very strings it forbids.
+#
+# The test runs its structural rules with or without this file, and says in
+# its output when the file was missing. The pre-publication scan must be run
+# on a checkout that has it.
+#
+# Format: one pattern per line, `name: regex`, case-insensitive. A line with
+# no `name:` prefix is filed under `local.literal`. Blank lines and lines
+# starting with `#` are ignored. Use `\b...\b` so short names do not match
+# inside longer words.
+#
+# Examples, with the values left out:
+#
+#   machine: \b(first-host|second-host|third-host)\b
+#   account: \byour-github-handle\b
+#   vault: \byour-vault-folder-name\b
+#   person: \byour-full-name\b

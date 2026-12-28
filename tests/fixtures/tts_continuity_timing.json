@@ -1,0 +1,12 @@
+[
+  {
+    "name": "long_following_sentence",
+    "text": "The opening sentence should carry a complete and useful thought. Sunlight contains many colors and the tiny molecules in the atmosphere scatter the shorter blue wavelengths more strongly than the longer red wavelengths so more blue light reaches your eyes from every direction.",
+    "spoken": "The opening sentence should carry a complete and useful thought. Sunlight contains many colors and the tiny molecules in the atmosphere scatter the shorter blue wavelengths more strongly than the longer red wavelengths so more blue light reaches your eyes from every direction."
+  },
+  {
+    "name": "oversized_clause_sentence",
+    "text": "The first part of this explanation establishes enough context for the listener to understand what happens next, while the second part carries a longer description of how a complete thought should flow through the speech system without being interrupted at arbitrary positions, and the final part brings this explanation to a natural conclusion.",
+    "spoken": "The first part of this explanation establishes enough context for the listener to understand what happens next, while the second part carries a longer description of how a complete thought should flow through the speech system without being interrupted at arbitrary positions, and the final part brings this explanation to a natural conclusion."
+  }
+]

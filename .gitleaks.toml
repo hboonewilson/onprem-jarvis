@@ -1,0 +1,32 @@
+# What gitleaks may skip, and why.
+#
+# `scripts/check.sh` does not run gitleaks; the publish runbook does, over the
+# single commit that becomes the public history, and it expects zero hits.
+# Zero is only reachable with this file, because one test in this tree exists
+# to hold secret-shaped strings: `test_redaction.py` feeds the log redactor a
+# GitHub token, a JWT and two PEM headers and asserts none of them reaches the
+# log. Scanning them is correct; failing on them is not.
+#
+# Both lists are deliberately narrow. An allowlist that excuses too much still
+# scans clean, and the clean scan is the only thing anyone looks at. So:
+# whole anchored paths, never a `tests/` glob, and exact fixture literals,
+# never a shape. A new secret in any other file, or any value that is not one
+# of these literals, still fails.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Deliberate fixtures, by whole path and by exact literal"
+# The module whose subject matter is secrets. A whole path, not a `tests/`
+# glob -- but led by `(^|/)` rather than `^`, because gitleaks reports a
+# repo-relative path in git mode and an absolute one under `--no-git`, and an
+# excuse that silently stops applying when the scan mode changes is worse
+# than no excuse at all.
+paths = [
+  '''(^|/)tests/unit/bridge/test_redaction\.py$''',
+]
+# The placeholder token the bridge and speech tests share. Written to be
+# unmistakable on sight -- `abcdef123456` is not a value anyone generated.
+regexes = [
+  '''(speech-)?tok-abcdef123456''',
+]

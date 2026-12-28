@@ -1,0 +1,7 @@
+node_modules/
+main.js
+.test-build/
+dist/
+.release-build/
+.obsidian-cache/
+.e2e-cache/

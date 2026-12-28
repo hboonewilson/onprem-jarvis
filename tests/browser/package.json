@@ -1,0 +1,9 @@
+{
+  "name": "onprem-jarvis-browser-tests",
+  "private": true,
+  "description": "Playwright, for the browser-level tests only. The shipped client (web/) has no npm dependencies and must keep none: ARCHITECTURE.md section 5.",
+  "type": "module",
+  "devDependencies": {
+    "playwright": "1.64.1"
+  }
+}

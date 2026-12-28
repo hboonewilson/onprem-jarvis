@@ -1,0 +1,38 @@
+# onprem-jarvis speech service (Whisper STT + Qwen TTS over HTTP), as a systemd
+# *user* unit: restarted without sudo, like the OpenClaw gateway beside it.
+#
+# Install with the runbook (deploy/speech/RUNBOOK.md §2), which substitutes
+# @JARVIS_CHECKOUT@ with the repo checkout's absolute path and copies this to
+# ~/.config/systemd/user/. It starts at boot only with lingering enabled for
+# the account (`loginctl show-user $USER -p Linger` says yes).
+#
+# It runs as the account that owns ~/voice_models: the scripts, models and the
+# shared GPU lock at ~/voice_models/.gpu.lock live in that home directory.
+
+[Unit]
+Description=onprem-jarvis speech service (Whisper STT + Qwen TTS over HTTP)
+Documentation=file://@JARVIS_CHECKOUT@/deploy/speech/RUNBOOK.md
+After=network-online.target
+Wants=network-online.target
+StartLimitBurst=5
+StartLimitIntervalSec=60
+
+[Service]
+Type=exec
+WorkingDirectory=@JARVIS_CHECKOUT@
+# The spec's single .env on the GPU host. Optional so defaults still start it.
+EnvironmentFile=-@JARVIS_CHECKOUT@/.env
+Environment=PYTHONUNBUFFERED=1
+# One process only: GPU admission is serialized in-process. Never add workers.
+# The resident engine starts one child, `python -m onprem_jarvis.speech_worker`,
+# which holds the GPU lock and both models; stopping the unit stops the group.
+ExecStart=@JARVIS_CHECKOUT@/.venv/bin/python -m onprem_jarvis.speech
+Restart=on-failure
+RestartSec=5
+KillMode=control-group
+# A script or worker killed mid-generation releases its flock on exit.
+TimeoutStopSec=30
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,88 @@
+[project]
+name = "onprem-jarvis"
+version = "0.1.0"
+description = "Self-hosted voice and text interface to an OpenClaw agent"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2",
+    "opentelemetry-sdk>=1.30",
+    "opentelemetry-exporter-otlp-proto-http>=1.30",
+]
+
+[project.optional-dependencies]
+speech = ["fastapi>=0.115", "uvicorn>=0.34", "python-multipart>=0.0.20"]
+bridge = ["websockets>=14", "httpx>=0.28", "watchfiles>=1.0", "jsonpatch>=1.33"]
+dev = ["ruff>=0.9", "mypy>=1.14", "pytest>=8", "pytest-cov>=6", "httpx>=0.28"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# Without py.typed, anything importing an installed onprem_jarvis (scripts/,
+# a future consumer) gets untyped stubs under mypy --strict.
+[tool.setuptools.package-data]
+onprem_jarvis = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+# reference/ is a vendored copy of the proven GPU-host scripts. It must stay
+# byte-identical so it remains diffable against the source of truth and its
+# SHA256SUMS keep verifying. Never format or lint it.
+extend-exclude = ["reference", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "SIM", "RET", "ARG", "PTH", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ARG"]
+
+[tool.mypy]
+python_version = "3.11"
+# The resident worker's torch side runs only under the voice-models interpreter;
+# this venv has no torch. See docs/design/design-speech-resident-worker.md.
+exclude = [
+    "^reference/",
+    "^\\.venv/",
+    "^src/onprem_jarvis/speech_worker/(models|predictor|__main__)\\.py$",
+    "^tests/worker_torch/",
+]
+strict = true
+files = ["src", "tests"]
+warn_unreachable = true
+disallow_any_explicit = false
+
+[[tool.mypy.overrides]]
+# jsonpatch ships no type information; the bridge uses only `make_patch`.
+module = ["jsonpatch"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+# pythonpath makes `onprem_jarvis` resolve from THIS checkout's src/, ahead of
+# any editable install on sys.path. Worktrees may share one symlinked .venv, so
+# whichever last ran `pip install -e .` would otherwise silently redirect the
+# others' imports at the wrong tree.
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q --strict-markers --strict-config"
+markers = ["live_tts: opt-in running voice model; no LLM, saves audio artifacts"]
+
+[tool.coverage.run]
+source = ["src/onprem_jarvis"]
+branch = true
+# Torch side of the resident worker; verified on the GPU host, not here.
+# predictor.py is covered by tests/worker_torch/, run under that interpreter.
+omit = [
+    "src/onprem_jarvis/speech_worker/models.py",
+    "src/onprem_jarvis/speech_worker/predictor.py",
+    "src/onprem_jarvis/speech_worker/__main__.py",
+]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:", "raise NotImplementedError"]

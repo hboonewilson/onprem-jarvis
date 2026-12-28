@@ -1,0 +1,375 @@
+/* The Jarvis panel, in Obsidian's own theme variables. */
+
+.jarvis-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-3);
+  padding: var(--size-4-3);
+}
+
+.jarvis-status {
+  color: var(--text-muted);
+}
+
+.jarvis-hint {
+  margin-top: calc(-1 * var(--size-4-2));
+  color: var(--text-faint);
+  font-size: var(--font-ui-small);
+}
+
+.jarvis-hint:empty,
+.jarvis-caption:empty {
+  display: none;
+}
+
+/* The sentence being spoken, as it is said. */
+.jarvis-caption {
+  font-size: var(--font-ui-medium);
+  overflow-wrap: anywhere;
+}
+
+.jarvis-controls {
+  display: flex;
+  align-items: stretch;
+  gap: var(--size-4-2);
+}
+
+.jarvis-main {
+  flex: 1;
+  min-height: 3rem;
+  font-size: var(--font-ui-medium);
+}
+
+.jarvis-toggle {
+  min-height: 3rem;
+  padding: 0 var(--size-4-3);
+}
+
+.jarvis-toggle.is-active {
+  color: var(--text-error);
+}
+
+.jarvis-tray-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+
+.jarvis-tray:empty {
+  display: none;
+}
+
+.jarvis-add-skill,
+.jarvis-offer {
+  font-size: var(--font-ui-small);
+}
+
+/* A long note name is cut rather than widening the panel. */
+.jarvis-offer {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jarvis-quote {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: var(--size-4-2);
+  padding: var(--size-4-1) 0 var(--size-4-1) var(--size-4-2);
+  border-left: 3px solid var(--interactive-accent);
+  background-color: var(--background-modifier-hover);
+  border-radius: var(--radius-s);
+}
+
+.jarvis-quote-text {
+  font-size: var(--font-ui-small);
+  overflow-wrap: anywhere;
+}
+
+.jarvis-quote-note {
+  grid-row: 2;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+.jarvis-quote .clickable-icon {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.jarvis-entry-note {
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+  font-style: italic;
+}
+
+.jarvis-chip-skill,
+.jarvis-entry-skill {
+  color: var(--text-accent);
+}
+
+/* A copy the bridge held, not the live file an entry-file names: dashed, as
+   the tray chip was while it travelled. */
+.jarvis-entry-upload {
+  border-style: dashed;
+}
+
+.jarvis-main.is-recording {
+  background-color: var(--color-red);
+  color: var(--text-on-accent);
+}
+
+.jarvis-error:empty {
+  display: none;
+}
+
+.jarvis-error {
+  color: var(--text-error);
+}
+
+/* Above the conversation: its title, New session and Past sessions. */
+.jarvis-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-2);
+  padding-top: var(--size-4-2);
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+/* Whole: on a narrow panel the buttons wrap below it rather than cut it. */
+.jarvis-header-title {
+  flex: 1 0 auto;
+  white-space: nowrap;
+  font-weight: var(--font-semibold);
+}
+
+.jarvis-past {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-1);
+}
+
+.jarvis-past-day {
+  margin-top: var(--size-4-2);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  text-transform: uppercase;
+}
+
+.jarvis-past-item {
+  height: auto;
+  display: block;
+  padding: var(--size-4-2);
+  text-align: start;
+  white-space: normal;
+}
+
+.jarvis-past-item.is-current {
+  border: 1px solid var(--interactive-accent);
+}
+
+.jarvis-past-reading {
+  padding: var(--size-4-2);
+  border-radius: var(--radius-s);
+  background-color: var(--background-modifier-hover);
+}
+
+.jarvis-past-title {
+  overflow-wrap: anywhere;
+}
+
+.jarvis-past-meta,
+.jarvis-past-note {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.jarvis-entries {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+}
+
+.jarvis-entry {
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--size-4-2) var(--size-4-3);
+  border-radius: var(--radius-m);
+  white-space: pre-wrap;
+  /* A long path or word wraps, not widens the bubble past the panel (0.0.7). */
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.jarvis-user {
+  align-self: flex-end;
+  background-color: var(--background-modifier-hover);
+}
+
+.jarvis-agent {
+  background-color: var(--background-secondary);
+}
+
+.jarvis-form {
+  display: flex;
+  gap: var(--size-4-2);
+  /* The box grows with the text, so Send sits level with its last line. */
+  align-items: flex-end;
+}
+
+.jarvis-form textarea {
+  flex: 1;
+  /* One row before any script runs; `fitBox` sets the height from then on. */
+  height: calc(var(--font-ui-medium) * var(--line-height-tight) + 2 * var(--size-4-2));
+  min-height: 0;
+  padding: var(--size-4-2);
+  line-height: var(--line-height-tight);
+  font-size: var(--font-ui-medium);
+  /* A textarea sits on the text baseline, which leaves a gap inside the row. */
+  display: block;
+  resize: none;
+  overflow-y: hidden;
+}
+
+.jarvis-probe {
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+/* Obsidian's mobile toolbar floats over the bottom of a sidebar, so leave room
+   to scroll the last rows clear of it (seen on the iPhone, 2026-10-22). */
+.is-mobile .jarvis-view {
+  padding-bottom: calc(var(--size-4-3) + 7rem + env(safe-area-inset-bottom));
+}
+
+.jarvis-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+  padding: var(--size-4-3);
+  border-radius: var(--radius-m);
+  background-color: var(--background-secondary);
+}
+
+/* On a phone's light theme a button is the card's own colour: edge it. */
+.jarvis-card-play {
+  border: 1px solid var(--background-modifier-border);
+}
+
+.jarvis-card.is-missed {
+  border: 1px solid var(--interactive-accent);
+}
+
+.jarvis-card-title {
+  font-weight: var(--font-semibold);
+}
+
+.jarvis-card-excerpt {
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.jarvis-tray:empty {
+  display: none;
+}
+
+.jarvis-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-1);
+  /* As wide as the row at most, so a long chip shrinks rather than overflows. */
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* The name gives way, never the remove button. */
+.jarvis-chip > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jarvis-chip > button {
+  flex-shrink: 0;
+}
+
+.jarvis-chip {
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-1);
+  padding: 0 0 0 var(--size-4-2);
+  border-radius: var(--radius-s);
+  background-color: var(--background-modifier-hover);
+  font-size: var(--font-ui-small);
+}
+
+/* Gone with the turn just begun: no remove button, so pad both ends. */
+.jarvis-chip.is-locked {
+  padding: var(--size-2-1) var(--size-4-2);
+  color: var(--text-muted);
+}
+
+/* The notes sent with a turn, under its words, by name as the web page shows
+   them (web/context.css, .entry-chip); the whole path is the tooltip. */
+.jarvis-entry-files {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--size-4-1);
+  margin-top: var(--size-4-1);
+  white-space: normal;
+}
+
+.jarvis-entry-file {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 var(--size-4-2);
+  border-radius: var(--radius-s);
+  background-color: var(--background-primary);
+  color: var(--text-muted);
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+}
+
+/* An upload is a copy on the bridge, not the live file a note chip names, so
+   it reads differently: dashed while it is going, struck through when it will
+   not arrive. `--sent` is set from script, never as a style attribute. */
+.jarvis-chip-upload {
+  position: relative;
+  overflow: hidden;
+  border-style: dashed;
+}
+
+.jarvis-chip-upload[data-status="stored"] {
+  border-style: solid;
+}
+
+.jarvis-chip-upload[data-status="failed"] span {
+  text-decoration: line-through;
+  color: var(--text-faint);
+}
+
+.jarvis-chip-upload[data-status="offering"]::after,
+.jarvis-chip-upload[data-status="sending"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: calc(var(--sent, 0) * 1%);
+  background-color: var(--interactive-accent);
+}
+
+/* The picker's own input is never seen: the button opens it. */
+.jarvis-file-input {
+  display: none;
+}

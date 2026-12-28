@@ -1,0 +1,224 @@
+# One compose file for every way of running this project. Profiles choose the
+# backends; the bridge itself has no profile, so it always starts.
+#
+#   cp .env.example .env         # then set BRIDGE_ALLOWED_USERS
+#   docker compose --profile demo up -d --build    # echo agent + stub speech
+#   docker compose --profile local up -d --build   # Ollama + Speaches, CPU
+#   docker compose --profile tracing up -d         # collector + Jaeger UI
+#   docker compose up -d --build                   # bring your own backends
+#                                                  # (OpenClaw, a GPU speech
+#                                                  #  service, a hosted API)
+#   tailscale serve --bg ${BRIDGE_PORT}            # HTTPS, and therefore a mic
+#
+# Host networking throughout, deliberately. Every backend the bridge talks to
+# is loopback-only on the host — an agent gateway on 127.0.0.1, a speech
+# service on 127.0.0.1 — and the bridge must itself bind host loopback so
+# `tailscale serve` can front it. Nothing is published to the LAN.
+#
+# `.env` lives next to this file, at the repository root, because that is
+# where `docker compose` reads it for both `${...}` interpolation and the
+# services' environment.
+name: onprem-jarvis
+
+services:
+  # The bridge: serves the web client, orchestrates a turn, talks to whichever
+  # agent and speech service `.env` points it at. No profile: every way of
+  # running this project runs exactly one of these.
+  bridge:
+    build:
+      context: .
+      dockerfile: deploy/bridge/Dockerfile
+    image: onprem-jarvis-bridge:local
+    network_mode: host
+    # The user the bridge runs as, and therefore the owner of every
+    # attachment it writes. An attachment is deliberately 0600 in a 0700
+    # folder, so the agent can only read one when it runs as this same user.
+    # The image's own user (10001) is right when the agent runs beside the
+    # bridge in a container; set BRIDGE_USER to `id -u`:`id -g` when the agent
+    # runs on the host, as an OpenClaw gateway does.
+    user: ${BRIDGE_USER:-10001:999}
+    env_file:
+      - path: .env
+        required: false
+      # Where the `.env` used to live. Kept readable so an existing checkout
+      # keeps working after an upgrade; new installs use the root `.env`.
+      - path: deploy/bridge/.env
+        required: false
+    environment:
+      # The voice session key and turn history, kept across restarts in a
+      # named volume.
+      BRIDGE_STATE_DIR: /var/lib/onprem-jarvis-bridge
+      # The Files tab's folders: the FILES_ROOT_* slots below, mounted
+      # read-only at the same paths, so the paths the page shows are the paths
+      # this machine's agent reads. Only names are listed, never contents. An
+      # empty slot drops out of the list.
+      BRIDGE_FILE_ROOTS: ${FILES_ROOT_1:-},${FILES_ROOT_2:-}
+      # Where attachments are stored. Unlike a Files root the bridge WRITES
+      # here, and deletes everything in it on End session and at startup.
+      # Unset turns attachments off and the clients hide the paperclip.
+      BRIDGE_ATTACHMENT_ROOT: ${ATTACHMENTS_ROOT:-}
+      # The durable JSON log, written beside what `docker logs` already
+      # shows. `docker logs` keeps the log inside the container, so a
+      # `up -d --build` deletes it: that erased 13 days of phone turns on
+      # 2026-11-29. This file is on the host instead, under the mount below,
+      # and `logrotate` prunes it after 90 days (deploy/logging/RUNBOOK.md).
+      # Naming BRIDGE_LOG_DIR is what turns it on; unset leaves it empty and
+      # the bridge logs to the stream alone, exactly as before.
+      LOG_FILE: ${BRIDGE_LOG_DIR:+/var/log/onprem-jarvis/bridge.log}
+    volumes:
+      - bridge-state:/var/lib/onprem-jarvis-bridge
+      # Compose cannot loop, so the folders are fixed slots set in `.env`. An
+      # unused slot falls back to a throwaway path that Docker creates and the
+      # Files tab never hears about, because it is not in BRIDGE_FILE_ROOTS.
+      - ${FILES_ROOT_1:-/tmp/onprem-jarvis-files-unset-1}:${FILES_ROOT_1:-/tmp/onprem-jarvis-files-unset-1}:ro
+      - ${FILES_ROOT_2:-/tmp/onprem-jarvis-files-unset-2}:${FILES_ROOT_2:-/tmp/onprem-jarvis-files-unset-2}:ro
+      # Read-write, and the only mount that is: this is the one folder the
+      # bridge puts files into. Unset, it falls back to a throwaway path that
+      # BRIDGE_ATTACHMENT_ROOT does not name, so nothing is stored at all.
+      - ${ATTACHMENTS_ROOT:-/tmp/onprem-jarvis-attachments-unset}:${ATTACHMENTS_ROOT:-/tmp/onprem-jarvis-attachments-unset}
+      # Read-write too: the log the bridge writes, kept on the host so it
+      # outlives this container. The host directory must already exist and be
+      # owned by BRIDGE_USER, because Docker creates a missing bind source as
+      # root and the bridge could not then write into it. Unset, it binds a
+      # throwaway path that LOG_FILE above does not name, so nothing is
+      # written there at all.
+      - ${BRIDGE_LOG_DIR:-/tmp/onprem-jarvis-logs-unset}:/var/log/onprem-jarvis
+    restart: unless-stopped
+
+  # --profile demo -----------------------------------------------------------
+  # What a stranger runs first. The stub answers the same HTTP contract as the
+  # real speech service: it transcribes any upload to one fixed sentence and
+  # returns one fixed Ogg clip. Paired with AGENT_BACKEND=echo it proves the
+  # page, the microphone, the WebSocket and playback end to end, with no GPU,
+  # no model download, no API key and no third-party image.
+  #
+  # It reuses the bridge's own image, so the demo pulls nothing the bridge did
+  # not already need, and mounts the stub in rather than baking it into the
+  # image the real deployments run.
+  speech-stub:
+    profiles:
+      - demo
+    # The bridge's image, built by the bridge and only reused here. Both
+    # services once carried this `build:` block, and Compose then built one
+    # tag twice in parallel: on Docker Desktop's containerd image store the
+    # second export fails outright rather than overwriting the first, so the
+    # first documented command failed on every machine with no cached image.
+    # `pull_policy: never` stops Compose reaching for a registry copy of a
+    # tag that only ever exists locally, and `depends_on` means the image is
+    # there to reuse on a first run.
+    image: onprem-jarvis-bridge:local
+    pull_policy: never
+    depends_on:
+      - bridge
+    network_mode: host
+    # Its own check, because it runs the bridge's image and would otherwise
+    # inherit the bridge's HEALTHCHECK -- which reads BRIDGE_PORT, a variable
+    # the stub has no `env_file` to supply, and probes /healthz, a route the
+    # stub does not serve. That showed as a container stuck `unhealthy` in
+    # front of a demo that was answering correctly, which a stranger cannot
+    # tell apart from a broken one.
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen("http://127.0.0.1:${STUB_SPEECH_PORT:-8090}/health", timeout=2)
+      interval: 30s
+      timeout: 3s
+      start_period: 5s
+      retries: 3
+    command:
+      - python
+      - /opt/stub/stub_speech.py
+      - --host
+      - 127.0.0.1
+      - --port
+      - ${STUB_SPEECH_PORT:-8090}
+    volumes:
+      - ./deploy/bridge/stub_speech.py:/opt/stub/stub_speech.py:ro
+      - ./deploy/bridge/stub_reply.ogg:/opt/stub/stub_reply.ogg:ro
+    restart: unless-stopped
+
+  # --profile local ----------------------------------------------------------
+  # A real, private assistant on one machine, CPU only. Both images are large
+  # and both download a model on first use, so this is the second thing to
+  # run, not the first. Point AGENT_BACKEND=openai at Ollama and STT_URL /
+  # TTS_URL at Speaches; `.env.example` has the exact values.
+  ollama:
+    profiles:
+      - local
+    image: ollama/ollama:${OLLAMA_IMAGE_TAG:-latest}
+    network_mode: host
+    environment:
+      OLLAMA_HOST: 127.0.0.1:${OLLAMA_PORT:-11434}
+    volumes:
+      - ollama-models:/root/.ollama
+    restart: unless-stopped
+
+  speaches:
+    profiles:
+      - local
+    image: ghcr.io/speaches-ai/speaches:${SPEACHES_IMAGE_TAG:-latest-cpu}
+    network_mode: host
+    environment:
+      UVICORN_HOST: 127.0.0.1
+      UVICORN_PORT: ${SPEACHES_PORT:-8000}
+      # Downloaded models land under $HF_HOME/hub. Naming the cache
+      # explicitly keeps the volume off the image's own home directory, which
+      # is an implementation detail of whoever built it.
+      HF_HOME: /models
+    volumes:
+      - speaches-cache:/models
+    restart: unless-stopped
+
+  # --profile tracing --------------------------------------------------------
+  # Somewhere for the spans to go. Every `@traced` span the bridge and the
+  # speech service build was thrown away before this profile existed, because
+  # `core/observability.py` drops them unless OTEL_EXPORTER_OTLP_ENDPOINT is
+  # set, and no env file set it. Bring this up, set the variable, restart the
+  # bridge, and a turn becomes one trace.
+  #
+  # It answers "where did the time go", not "what did the client see". A span
+  # only exists where something creates one, and the browser creates none
+  # yet, so a client-side fault still shows up in `bridge.client.*` log lines
+  # (`web/core/diagnostics.js`).
+  #
+  # Both services bind host loopback, so neither is reachable off the box.
+  # Read the UI through an SSH tunnel, or front it with `tailscale serve`.
+  otel-collector:
+    profiles:
+      - tracing
+    image: otel/opentelemetry-collector-contrib:${OTEL_COLLECTOR_IMAGE_TAG:-0.115.1}
+    network_mode: host
+    command:
+      - --config=/etc/otelcol-contrib/config.yaml
+    volumes:
+      - ./deploy/tracing/collector.yaml:/etc/otelcol-contrib/config.yaml:ro
+    restart: unless-stopped
+
+  # Jaeger all-in-one: OTLP in, a trace UI out, storage in memory. In-memory
+  # is deliberate — this is for reading a fault that is happening now, and a
+  # trace store that outlives the fault invites stale reads. A restart loses
+  # the traces; the bridge's JSON log is the durable record.
+  #
+  # Its OTLP ports are moved off 4317/4318, because under host networking it
+  # would otherwise fight the collector for them. Only the collector listens
+  # on the standard ports, which is the address everything else is told.
+  jaeger:
+    profiles:
+      - tracing
+    image: jaegertracing/all-in-one:${JAEGER_IMAGE_TAG:-1.62.0}
+    network_mode: host
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+      COLLECTOR_OTLP_GRPC_HOST_PORT: 127.0.0.1:14317
+      COLLECTOR_OTLP_HTTP_HOST_PORT: 127.0.0.1:14318
+      QUERY_HTTP_SERVER_HOST_PORT: 127.0.0.1:${JAEGER_UI_PORT:-16686}
+      SPAN_STORAGE_TYPE: memory
+      MEMORY_MAX_TRACES: ${JAEGER_MAX_TRACES:-20000}
+    restart: unless-stopped
+
+volumes:
+  bridge-state:
+  ollama-models:
+  speaches-cache:

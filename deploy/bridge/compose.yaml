@@ -1,0 +1,16 @@
+# Moved. The one compose file is now `compose.yaml` at the repository root,
+# where `docker compose` finds it with no `-f` flag and reads `.env` beside
+# it. This file only forwards to it, so the older commands in the runbooks and
+# in `scripts/` keep working:
+#
+#   docker compose -f deploy/bridge/compose.yaml up -d --build
+#
+# is the same as running, from the repository root:
+#
+#   docker compose up -d --build
+#
+# Prefer the root form. Profiles (`--profile demo`, `--profile local`) only
+# make sense there, because this file's directory, not the root, decides the
+# Compose project name.
+include:
+  - ../../compose.yaml

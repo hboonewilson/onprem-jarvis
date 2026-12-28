@@ -1,0 +1,964 @@
+exports[`panel: a new session clears the conversation 1`] = `
+
+-- start
+status: Jarvis: Offline
+hint:   Connection lost, reconnecting…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- socket opens
+status: Jarvis: Connecting…
+hint:   Jarvis is getting ready…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- bridge says ready, with a vault
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+
+-- send "First?"
+status: Jarvis: Thinking…
+hint:   Working on a reply
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    First?
+
+-- reply streams
+status: Jarvis: Thinking…
+hint:   Working on a reply
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    First?
+agent:  One. (typing…)
+
+-- reply text done
+status: Jarvis: Preparing voice…
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    First?
+agent:  One.
+
+-- voice plays
+status: Jarvis: Speaking
+hint:   Tap Interrupt to stop
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    First?
+agent:  One.
+
+-- voice ends, turn idle
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+card:   Last reply | One. | [Play again]
+header: Transcript [New session] [Past sessions]
+you:    First?
+agent:  One.
+
+-- tap New session
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+
+-- send "Fresh start?"
+status: Jarvis: Thinking…
+hint:   Working on a reply
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    Fresh start?
+
+-- reply streams
+status: Jarvis: Thinking…
+hint:   Working on a reply
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    Fresh start?
+agent:  Yes. (typing…)
+
+-- reply text done
+status: Jarvis: Preparing voice…
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    Fresh start?
+agent:  Yes.
+
+`;
+
+exports[`panel: a note in the tray goes with the next turn 1`] = `
+
+-- start
+status: Jarvis: Offline
+hint:   Connection lost, reconnecting…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- socket opens
+status: Jarvis: Connecting…
+hint:   Jarvis is getting ready…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- bridge says ready, with a vault
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+
+-- attach a note
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+chip:   Jarvis.md (/data/vault/Projects/Jarvis.md)
+
+-- attach a file outside the vault
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+chip:   Jarvis.md (/data/vault/Projects/Jarvis.md)
+chip:   README.md (/data/repos/README.md)
+
+-- send
+status: Jarvis: Thinking…
+hint:   Working on a reply
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    What's in these?
+        [Jarvis.md] [README.md]
+
+`;
+
+exports[`panel: a reply arrives while the app is in the background 1`] = `
+
+-- start
+status: Jarvis: Offline
+hint:   Connection lost, reconnecting…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- socket opens
+status: Jarvis: Connecting…
+hint:   Jarvis is getting ready…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- bridge says ready, with a vault
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+
+-- app goes to the background
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+
+-- send "Summarise my week."
+status: Jarvis: Thinking…
+hint:   Working on a reply
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    Summarise my week.
+
+-- reply streams
+status: Jarvis: Thinking…
+hint:   Working on a reply
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    Summarise my week.
+agent:  Mostly t (typing…)
+
+-- reply text done
+status: Jarvis: Preparing voice…
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    Summarise my week.
+agent:  Mostly the Obsidian plug-in.
+
+-- voice plays while the app is in the background
+status: Jarvis: Speaking
+hint:   Tap Interrupt to stop
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    Summarise my week.
+agent:  Mostly the Obsidian plug-in.
+
+-- voice ends, turn idle
+status: Jarvis: Reply ready: it came in while you were away
+main:   [Start talking]
+card:   Reply ready: it came in while you were away | Mostly the Obsidian plug-in. | [Play reply] (highlighted)
+header: Transcript [New session] [Past sessions]
+you:    Summarise my week.
+agent:  Mostly the Obsidian plug-in.
+
+-- app comes back
+status: Jarvis: Reply ready: it came in while you were away
+main:   [Start talking]
+card:   Reply ready: it came in while you were away | Mostly the Obsidian plug-in. | [Play reply] (highlighted)
+header: Transcript [New session] [Past sessions]
+you:    Summarise my week.
+agent:  Mostly the Obsidian plug-in.
+
+`;
+
+exports[`panel: a skill goes with a voice turn 1`] = `
+
+-- start
+status: Jarvis: Offline
+hint:   Connection lost, reconnecting…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- socket opens
+status: Jarvis: Connecting…
+hint:   Jarvis is getting ready…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- bridge says ready, with a vault
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+
+-- bridge lists skills
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+
+-- pick github
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+chip:   $github (github)
+
+-- attach a note
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+chip:   $github (github)
+chip:   Jarvis.md (/data/vault/Projects/Jarvis.md)
+
+-- tap Start talking
+status: Jarvis: Listening
+hint:   Go ahead, I'm listening
+main:   [Done talking] (recording)
+header: Transcript [New session] [Past sessions]
+chip:   $github (github) (with this turn)
+chip:   Jarvis.md (/data/vault/Projects/Jarvis.md) (with this turn)
+
+-- bridge hears it
+status: Jarvis: Listening
+hint:   Go ahead, I'm listening
+main:   [Done talking] (recording)
+header: Transcript [New session] [Past sessions]
+you:    Any open issues?
+        [$github] [Jarvis.md]
+
+`;
+
+exports[`panel: a text turn, heard through 1`] = `
+
+-- start
+status: Jarvis: Offline
+hint:   Connection lost, reconnecting…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- socket opens
+status: Jarvis: Connecting…
+hint:   Jarvis is getting ready…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- bridge says ready, with a vault
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+
+-- send "What's on today?"
+status: Jarvis: Thinking…
+hint:   Working on a reply
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    What's on today?
+
+-- reply streams
+status: Jarvis: Thinking…
+hint:   Working on a reply
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    What's on today?
+agent:  Two meet (typing…)
+
+-- reply text done
+status: Jarvis: Preparing voice…
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    What's on today?
+agent:  Two meetings and a run.
+
+-- voice plays
+status: Jarvis: Speaking
+hint:   Tap Interrupt to stop
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    What's on today?
+agent:  Two meetings and a run.
+
+-- voice ends, turn idle
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+card:   Last reply | Two meetings and a run. | [Play again]
+header: Transcript [New session] [Past sessions]
+you:    What's on today?
+agent:  Two meetings and a run.
+
+`;
+
+exports[`panel: a turn interrupted mid-reply 1`] = `
+
+-- start
+status: Jarvis: Offline
+hint:   Connection lost, reconnecting…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- socket opens
+status: Jarvis: Connecting…
+hint:   Jarvis is getting ready…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- bridge says ready, with a vault
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+
+-- send "Tell me a story"
+status: Jarvis: Thinking…
+hint:   Working on a reply
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    Tell me a story
+
+-- reply streams
+status: Jarvis: Thinking…
+hint:   Working on a reply
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    Tell me a story
+agent:  Once upo (typing…)
+
+-- tap Interrupt
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+you:    Tell me a story
+agent:  Once upo (interrupted)
+
+`;
+
+exports[`panel: a voice turn 1`] = `
+
+-- start
+status: Jarvis: Offline
+hint:   Connection lost, reconnecting…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- socket opens
+status: Jarvis: Connecting…
+hint:   Jarvis is getting ready…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- bridge says ready, with a vault
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+
+-- attach a note
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+chip:   Jarvis.md (/data/vault/Projects/Jarvis.md)
+
+-- tap Start talking
+status: Jarvis: Listening
+hint:   Go ahead, I'm listening
+main:   [Done talking] (recording)
+header: Transcript [New session] [Past sessions]
+chip:   Jarvis.md (/data/vault/Projects/Jarvis.md) (with this turn)
+
+-- tap Done talking
+status: Jarvis: Thinking…
+hint:   Sending…
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+chip:   Jarvis.md (/data/vault/Projects/Jarvis.md) (with this turn)
+
+-- bridge hears it
+status: Jarvis: Thinking…
+hint:   Sending…
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    Remind me at five.
+        [Jarvis.md]
+
+-- reply streams
+status: Jarvis: Thinking…
+hint:   Sending…
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    Remind me at five.
+        [Jarvis.md]
+agent:  Done, fi (typing…)
+
+-- reply text done
+status: Jarvis: Preparing voice…
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    Remind me at five.
+        [Jarvis.md]
+agent:  Done, five o'clock.
+
+-- voice plays
+status: Jarvis: Speaking
+hint:   Tap Interrupt to stop
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    Remind me at five.
+        [Jarvis.md]
+agent:  Done, five o'clock.
+
+-- voice ends, turn idle
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+card:   Last reply | Done, five o'clock. | [Play again]
+header: Transcript [New session] [Past sessions]
+you:    Remind me at five.
+        [Jarvis.md]
+agent:  Done, five o'clock.
+
+`;
+
+exports[`panel: an out-of-date plug-in is told to update, not to reload 1`] = `
+
+-- start
+status: Jarvis: Offline
+hint:   Connection lost, reconnecting…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- socket opens
+status: Jarvis: Connecting…
+hint:   Jarvis is getting ready…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- bridge says ready, with a vault
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+
+-- the bridge turns out to speak a newer protocol
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+error:  This Jarvis plug-in is older than the bridge it is talking to. Update Jarvis in BRAT, then reopen this panel.
+header: Transcript [New session] [Past sessions]
+
+`;
+
+exports[`panel: connecting to the bridge 1`] = `
+
+-- start
+status: Jarvis: Offline
+hint:   Connection lost, reconnecting…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- socket opens
+status: Jarvis: Connecting…
+hint:   Jarvis is getting ready…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- bridge says ready, with a vault
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+
+-- connection drops
+status: Jarvis: Offline
+hint:   Connection lost, reconnecting…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+`;
+
+exports[`panel: past sessions cannot be read 1`] = `
+
+-- start
+status: Jarvis: Offline
+hint:   Connection lost, reconnecting…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- socket opens
+status: Jarvis: Connecting…
+hint:   Jarvis is getting ready…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- bridge says ready, with a vault
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+
+-- tap Past sessions
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Past sessions [New session] [Back]
+note:   Loading past sessions…
+
+-- the bridge fails
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Past sessions [New session] [Back]
+note:   Couldn’t load past sessions. Try again.
+
+`;
+
+exports[`panel: past sessions: list them, read one, go back 1`] = `
+
+-- start
+status: Jarvis: Offline
+hint:   Connection lost, reconnecting…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- socket opens
+status: Jarvis: Connecting…
+hint:   Jarvis is getting ready…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- bridge says ready, with a vault
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+
+-- tap Past sessions
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Past sessions [New session] [Back]
+note:   Loading past sessions…
+
+-- the list arrives
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Past sessions [New session] [Back]
+session:Today 11:05 AM | What's on today? | 1 turn (now)
+session:Yesterday 09:30 AM | Plan the trip | 2 turns
+
+-- tap yesterday's
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Past session [New session] [Back]
+note:   Loading…
+reading:Plan the trip | Yesterday · 09:30 AM
+
+-- its turns arrive
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Past session [New session] [Back]
+reading:Plan the trip | Yesterday · 09:30 AM
+you:    And the hotel?
+agent:  Booked.
+you:    Plan the trip
+agent:  Sure.
+
+-- tap Back
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Past sessions [New session] [Back]
+session:Today 11:05 AM | What's on today? | 1 turn (now)
+session:Yesterday 09:30 AM | Plan the trip | 2 turns
+
+-- tap Back again
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+
+`;
+
+exports[`panel: the agent uses tools, then speaks sentence by sentence 1`] = `
+
+-- start
+status: Jarvis: Offline
+hint:   Connection lost, reconnecting…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- socket opens
+status: Jarvis: Connecting…
+hint:   Jarvis is getting ready…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- bridge says ready, with a vault
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+
+-- send "Check the build"
+status: Jarvis: Thinking…
+hint:   Working on a reply
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    Check the build
+
+-- agent uses a tool
+status: Jarvis: Thinking…
+hint:   Using tools…
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    Check the build
+
+-- reply text done
+status: Jarvis: Preparing voice…
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    Check the build
+agent:  It passed. Two warnings.
+
+-- first sentence plays
+status: Jarvis: Speaking
+hint:   Tap Interrupt to stop
+caption:It passed.
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    Check the build
+agent:  It passed. Two warnings.
+
+-- second sentence plays
+status: Jarvis: Speaking
+hint:   Tap Interrupt to stop
+caption:Two warnings.
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    Check the build
+agent:  It passed. Two warnings.
+
+`;
+
+exports[`panel: the connection drops mid-turn 1`] = `
+
+-- start
+status: Jarvis: Offline
+hint:   Connection lost, reconnecting…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- socket opens
+status: Jarvis: Connecting…
+hint:   Jarvis is getting ready…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- bridge says ready, with a vault
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+
+-- send "hello"
+status: Jarvis: Thinking…
+hint:   Working on a reply
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    hello
+
+-- connection drops
+status: Jarvis: Offline
+hint:   Connection lost, reconnecting…
+main:   [Start talking] (disabled)
+error:  Connection lost mid-turn. The agent keeps working; its reply shows here once reconnected.
+header: Transcript [New session] (disabled) [Past sessions]
+you:    hello
+
+`;
+
+exports[`panel: the device blocks playback until a tap 1`] = `
+
+-- start
+status: Jarvis: Offline
+hint:   Connection lost, reconnecting…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- socket opens
+status: Jarvis: Connecting…
+hint:   Jarvis is getting ready…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- bridge says ready, with a vault
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+
+-- send "hi"
+status: Jarvis: Thinking…
+hint:   Working on a reply
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    hi
+
+-- reply streams
+status: Jarvis: Thinking…
+hint:   Working on a reply
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    hi
+agent:  Hello. (typing…)
+
+-- reply text done
+status: Jarvis: Preparing voice…
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    hi
+agent:  Hello.
+
+-- playback refused
+status: Jarvis: Reply ready: tap Play reply
+main:   [Play reply]
+error:  Tap Play reply to hear it.
+header: Transcript [New session] [Past sessions]
+you:    hi
+agent:  Hello.
+
+`;
+
+exports[`panel: the mic is muted and the voice off 1`] = `
+
+-- start
+status: Jarvis: Offline
+hint:   Connection lost, reconnecting…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- socket opens
+status: Jarvis: Connecting…
+hint:   Jarvis is getting ready…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- bridge says ready, with a vault
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+
+-- mute the mic
+status: Jarvis: Mic muted
+hint:   Your mic is muted: unmute to talk
+main:   [Start talking] (disabled)
+toggles:mic muted
+header: Transcript [New session] [Past sessions]
+
+-- turn the voice off
+status: Jarvis: Mic muted
+hint:   Your mic is muted: unmute to talk
+main:   [Start talking] (disabled)
+toggles:mic muted, voice off
+header: Transcript [New session] [Past sessions]
+
+`;
+
+exports[`panel: the mic records nothing 1`] = `
+
+-- start
+status: Jarvis: Offline
+hint:   Connection lost, reconnecting…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- socket opens
+status: Jarvis: Connecting…
+hint:   Jarvis is getting ready…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- bridge says ready, with a vault
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+
+-- tap Start talking
+status: Jarvis: Listening
+hint:   Go ahead, I'm listening
+main:   [Done talking] (recording)
+header: Transcript [New session] [Past sessions]
+
+-- the recording comes back empty
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+error:  The microphone picked up nothing, so Jarvis restarted its audio. Tap Start talking and try again.
+header: Transcript [New session] [Past sessions]
+
+`;
+
+exports[`panel: the transcript comes back from the bridge after a restart 1`] = `
+
+-- start
+status: Jarvis: Offline
+hint:   Connection lost, reconnecting…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- socket opens
+status: Jarvis: Connecting…
+hint:   Jarvis is getting ready…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- bridge says ready, with a vault
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+
+-- history arrives
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+you:    And the hotel?
+agent:  Booked.
+you:    Plan the trip
+agent:  Sure.
+
+`;
+
+exports[`panel: two turns, the newest at the top 1`] = `
+
+-- start
+status: Jarvis: Offline
+hint:   Connection lost, reconnecting…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- socket opens
+status: Jarvis: Connecting…
+hint:   Jarvis is getting ready…
+main:   [Start talking] (disabled)
+header: Transcript [New session] (disabled) [Past sessions]
+
+-- bridge says ready, with a vault
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+header: Transcript [New session] [Past sessions]
+
+-- send "First?"
+status: Jarvis: Thinking…
+hint:   Working on a reply
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    First?
+
+-- reply streams
+status: Jarvis: Thinking…
+hint:   Working on a reply
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    First?
+agent:  One. (typing…)
+
+-- reply text done
+status: Jarvis: Preparing voice…
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    First?
+agent:  One.
+
+-- voice plays
+status: Jarvis: Speaking
+hint:   Tap Interrupt to stop
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    First?
+agent:  One.
+
+-- voice ends, turn idle
+status: Jarvis: Ready
+hint:   Tap Start talking, or type a message
+main:   [Start talking]
+card:   Last reply | One. | [Play again]
+header: Transcript [New session] [Past sessions]
+you:    First?
+agent:  One.
+
+-- send "Second?"
+status: Jarvis: Thinking…
+hint:   Working on a reply
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    Second?
+you:    First?
+agent:  One.
+
+-- reply streams
+status: Jarvis: Thinking…
+hint:   Working on a reply
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    Second?
+agent:  Two. (typing…)
+you:    First?
+agent:  One.
+
+-- reply text done
+status: Jarvis: Preparing voice…
+main:   [Interrupt]
+header: Transcript [New session] [Past sessions]
+you:    Second?
+agent:  Two.
+you:    First?
+agent:  One.
+
+`;

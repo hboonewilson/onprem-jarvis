@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Env and secrets
+.env
+.env.*
+!.env.example
+
+# Node (web tooling, if added later)
+node_modules/
+dist/
+
+# Local artifacts
+*.log
+fixtures/local/
+logs/
+
+# Virtualenv. No trailing slash: a git worktree may symlink the shared .venv,
+# and ".venv/" does not match a symlink.
+.venv
+
+# Tool caches and coverage data. .coverage especially: it is binary, every
+# agent branch rewrites it, and tracking it guarantees merge conflicts.
+.coverage
+.coverage.*
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+__pycache__/
+runs/
+
+# Agent worktrees (transient; never publish)
+.claude/worktrees/
+
+# Literal denylist patterns for tests/unit/test_no_identifying_strings.py.
+# Untracked on purpose: it names the machines and accounts that must never
+# reach the public tree. Template: tests/denylist-local.txt.example
+tests/denylist-local.*
+# ...except the tracked template, which contains no real values.
+!tests/denylist-local.txt.example

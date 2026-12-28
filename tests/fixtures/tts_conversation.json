@@ -1,0 +1,13 @@
+[
+  {"name":"short", "text":"Paris is the capital of France.", "spoken":"Paris is the capital of France."},
+  {"name":"tiny_opener", "text":"Sure. We can wait for a complete thought before starting to speak so the listener hears a coherent answer.", "spoken":"Sure. We can wait for a complete thought before starting to speak so the listener hears a coherent answer."},
+  {"name":"long_no_clause", "text":"Sunlight contains many colors and the tiny molecules in the atmosphere scatter the shorter blue wavelengths more strongly than the longer red wavelengths so more blue light reaches your eyes from every direction.", "spoken":"Sunlight contains many colors and the tiny molecules in the atmosphere scatter the shorter blue wavelengths more strongly than the longer red wavelengths so more blue light reaches your eyes from every direction."},
+  {"name":"uneven_sentences", "text":"That works. The next sentence takes much longer to explain because it carries the details that should remain connected when the voice describes the reasoning behind this particular decision.", "spoken":"That works. The next sentence takes much longer to explain because it carries the details that should remain connected when the voice describes the reasoning behind this particular decision."},
+  {"name":"clauses", "text":"When the first part is ready, keep the thought together; after that, explain the next step: leave enough room for the details.", "spoken":"When the first part is ready, keep the thought together; after that, explain the next step: leave enough room for the details."},
+  {"name":"quotes", "text":"She said, “Let us finish this thought.” Then we continued with the rest of the conversation.", "spoken":"She said, “Let us finish this thought.” Then we continued with the rest of the conversation."},
+  {"name":"abbreviations_decimals", "text":"Dr. Smith measured 3.5 volts at 10 a.m. The result was stable.", "spoken":"Dr. Smith measured 3.5 volts at 10 a.m. The result was stable."},
+  {"name":"markdown_list", "text":"## Next steps\n- **Keep** the sentence together\n- Read [the guide](https://example.com/guide)", "spoken":"Next steps. Keep the sentence together. Read the guide."},
+  {"name":"date_normalization", "text":"The meeting is on 2026-10-23.", "spoken":"The meeting is on October 23, 2026."},
+  {"name":"code_only", "text":"```python\nprint('not speech')\n```", "spoken":""},
+  {"name":"unicode", "text":"Café conversations can sound natural — even when someone says déjà vu.", "spoken":"Café conversations can sound natural — even when someone says déjà vu."}
+]

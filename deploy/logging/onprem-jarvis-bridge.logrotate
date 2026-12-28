@@ -1,0 +1,39 @@
+# Retention for the bridge's durable JSON log. Install as
+# /etc/logrotate.d/onprem-jarvis-bridge; see deploy/logging/RUNBOOK.md.
+#
+# This file, not Python, owns rotation. The bridge writes through
+# logging.handlers.WatchedFileHandler, which reopens the path when the inode
+# under it changes, so `nocreate` below is safe and `copytruncate` is not
+# needed: the bridge makes the replacement file itself, on its next record.
+# Two rotators would fight over one name. (This header said `create` until
+# 2026-12-01, contradicting the body six lines down, which explains why
+# `create` is impossible here.)
+#
+# The path is the default BRIDGE_LOG_DIR. If this host set another one, edit
+# the path here to match, because logrotate takes no variables.
+/var/log/onprem-jarvis/bridge.log {
+    # Retention is 90 days by time, so rotate once a day and keep 90. The
+    # Docker json-file driver cannot express this: it rotates by size only.
+    daily
+    rotate 90
+    compress
+    # The bridge notices the rename on its next record. Until then it is
+    # still appending to the rotated file, and compressing it in the same run
+    # would throw those lines away.
+    delaycompress
+    # bridge.log-20261130.gz, so a day's turns are found by date.
+    dateext
+    # The sink is optional, and a bridge that has never started has no file.
+    missingok
+    notifempty
+    # Rename and stop there: the bridge creates the replacement itself, on
+    # its next record, and therefore owns it. logrotate must not, for two
+    # reasons. A file it creates belongs to root, which the bridge's uid
+    # cannot write. And it cannot be told that uid: logrotate 3.22 answers
+    # `create 0640 10001 999` with "unknown user '10001'", because the
+    # container's user is not a user on this host.
+    #
+    # The replacement therefore takes its mode from the bridge's umask, not
+    # from here. The 0750 directory is what keeps it private.
+    nocreate
+}
