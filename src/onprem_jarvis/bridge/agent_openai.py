@@ -4,7 +4,7 @@ Ollama, llama.cpp's server, vLLM, LM Studio, OpenRouter and OpenAI itself all
 serve `POST /v1/chat/completions` with `stream: true`. That endpoint is
 stateless, so **the bridge keeps the conversation**: each session's exchanges
 live here, seeded from the turn history after a restart, and End session's new
-session key starts a fresh one (docs/plans/active/plan-open-source.md, slice 2).
+session key starts a fresh one (docs/plans/completed/plan-open-source.md, slice 2).
 
 - The brief prompt goes in as the **system message**, after a short persona
   naming the assistant, so a raw model answers as the bridge's name.

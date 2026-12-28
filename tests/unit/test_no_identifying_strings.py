@@ -212,7 +212,7 @@ def test_the_gate_warns_when_it_runs_without_the_local_literals() -> None:
     assertion message, so it appeared when the gate FAILED and never when it
     passed. Public CI has no such file, so every public run passes a weakened
     gate silently, which reads as proof it is not
-    (docs/plans/active/plan-open-source.md, slice 9).
+    (docs/plans/completed/plan-open-source.md, slice 9).
     """
     _, local_loaded = _rules()
     if local_loaded:

@@ -1,4 +1,4 @@
-// What the backend declares it can do, from `hello.ack` (docs/plans/active/plan-open-source.md,
+// What the backend declares it can do, from `hello.ack` (docs/plans/completed/plan-open-source.md,
 // slice 4). A backend that lists no skills and opens no files must not leave
 // the page offering tabs that can never hold anything.
 

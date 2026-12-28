@@ -4,7 +4,7 @@ A backend is chosen by `AGENT_BACKEND` in `app`. OpenClaw (`agent_openclaw`)
 is one adapter, any OpenAI-compatible chat server (`agent_openai`) another,
 and `agent_echo` needs nothing running. A backend receives an
 `AgentRequest` rather than finished text, so each one decides how the brief
-prompt and attachments reach its agent (docs/plans/active/plan-open-source.md,
+prompt and attachments reach its agent (docs/plans/completed/plan-open-source.md,
 slice 1).
 
 A run streams `AgentEvent`s: deltas and tool steps, then exactly one terminal

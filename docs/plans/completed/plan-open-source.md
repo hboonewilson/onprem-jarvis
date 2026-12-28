@@ -1,10 +1,12 @@
 # Plan: prepare for open source
 
-Status: **in progress** (reviewed 2026-12-01). **Slices 0-8 are done. Slice 9,
-publish, is the only one open**. The procedure for it is a runbook beside this
-plan, held back from the publish because it lists the paths that must not ship
-(`tests/unit/publish_set.py`). All five decisions are made and the name is
-**onprem-jarvis**; decision 2 was revised on 2026-12-01.
+Status: **done, 2026-12-28.** All ten slices are shipped. The public
+repository is `github.com/<owner>/onprem-jarvis`, 566 files in a history
+that begins at the publish and carries nothing of this one. The procedure was
+a runbook beside this plan, withheld from the publish because it lists the
+paths that must not ship (`tests/unit/publish_set.py`); it is the one file in
+`publish_set.WITHHELD` and it stayed behind. All five decisions were made and
+the name is **onprem-jarvis**; decision 2 was revised on 2026-12-01.
 
 The 2026-11-04 status line said slices 3, 5, 7 and 9 were "being built in
 parallel on `feat/open-source-prep`", which contradicted this file's own slice
@@ -548,3 +550,75 @@ Newly publishable since the last audit, and consistent with decision 2:
 `docs/design/design-ios-audio-session.md`, `deploy/logging/RUNBOOK.md` and the
 `web.ui.*` / `web.host.*` event tables in the two READMEs. The three plans
 written on those days stay private, as plans do.
+
+
+## Decision log, 2026-12-28: published
+
+The repository is public: `github.com/<owner>/onprem-jarvis`, one
+scrubbed commit of 566 files, then two fixes. The author on every commit is
+the GitHub `users.noreply` address, not the personal email the history scan
+found in this repository's metadata.
+
+Every gate in the runbook's section 2 ran on the candidate bytes: the
+withholding checked by property, the dangling-pointer gate, the denylist gate
+with the local literals present and `-W error::UserWarning`, gitleaks over
+both the tree and the one-commit history (zero), and the suite as a stranger
+meets it with no `.env` and no `tests/denylist-local.txt`.
+
+**Two defects were found by running the gates on the candidate tree rather
+than on this one, and neither could have been found here.**
+
+1. `test_plan_pointers.py` failed on the candidate tree. `publish_set.py` and
+   `test_publish_set.py` must print the withheld runbook's path — saying what
+   the public tree leaves out is their whole job — and in the tree where that
+   file is genuinely absent, the two files defining its absence failed the
+   gate. The publish would have handed a stranger a red suite on their first
+   `pytest`, which the runbook's own section 2.5 forbids in as many words.
+   Fixed by a narrow exemption and a test that keeps the exemption honest.
+2. Two `tests/browser/attachments.test.mjs` tests had failed on **every** CI
+   run since at least 2026-12-05, including the publish's own first run. They
+   read a streamed reply's `textContent` as soon as its element appeared, so
+   they asserted on half a sentence. `scripts/check.sh` does not run
+   `tests/browser/` — it needs a ~680 MB Chromium — so CI was the only reader
+   of that suite and nobody was reading CI. Fixed by `waitForReply`; both
+   causes are now rows in `docs/tech-debt.md`.
+
+### What the stranger test measured, and what it found
+
+One agent, one macOS machine, 2026-12-10, given the working tree and nothing
+else: no history, no session notes, no maintainer. It reached a spoken reply
+in about three minutes, so the ten-minute budget holds — **but not from the
+README alone.** Seven stuck points, recorded in full in
+`docs/onprem-jarvis/findings-stranger-test-2026-12-10.md`.
+
+Five were fixed on 2026-12-28: one image tag built twice in parallel, which
+failed the first `up --build` on any machine with no cached image; a stub
+inheriting the bridge's health check and so permanently `unhealthy` while
+working; a reply clip that was 247 bytes of **pure digital silence** behind a
+README promising you would hear a sentence; `tailscale status` printing the
+login cut off at the `@`; and two README wording slips.
+
+The sixth is not fixed and is now documented instead of left open: on Docker
+Desktop, host networking is the Docker VM's loopback, so on macOS the bridge
+starts, reports healthy, and is unreachable from the host and from
+`tailscale serve`. Whether Docker Desktop's "Enable host networking" setting
+removes it is **untested** — it is a change to the reader's whole Docker
+install, so nobody is told to flip it on our say-so. The README now says in
+its first screen that the quickstart is verified on Linux and does not work
+as written on macOS or Windows. **The user accepted that risk on 2026-12-28
+rather than wait for a retest.**
+
+The seventh followed the sixth: the timed integration test cannot pass on
+macOS for the same reason, and spent the whole 720-second build budget
+failing. Its readiness clock now starts when `up` returns, so it fails in
+about two minutes and says that a healthy container with no answer on the
+host port points at host networking.
+
+### What is still open, and belongs to no slice
+
+- A Mac user cannot run the quickstart. Honest, documented, and still a real
+  limit on the project's first impression.
+- `microphone.test.mjs:49` is flaky on a Raspberry Pi, which is what blocks
+  putting the browser suite into `scripts/check.sh`.
+- The demo's reply is a chime, not the sentence the page shows. Recording it
+  needs a host with the Kokoro voice this project already runs.

@@ -7,7 +7,7 @@ rather than by find-and-replace, and where the old mapping went.
 ## Why roles, not names
 
 The repository is published as a fresh public repository
-(`docs/plans/active/plan-open-source.md`, decision 1), and nothing in it may
+(`docs/plans/completed/plan-open-source.md`, decision 1), and nothing in it may
 identify the author's network or machines. A tracked test,
 `tests/unit/test_no_identifying_strings.py`, is the gate.
 
@@ -75,6 +75,6 @@ means the gate has no exemption to reason about.
 
 ## Related
 
-- `docs/plans/active/plan-open-source.md` — slice 8, and the five decisions
+- `docs/plans/completed/plan-open-source.md` — slice 8, and the five decisions
 - `tests/unit/denylist_rules.py` — what counts as an identifying string
 - `docs/design/design-two-host-relay.md` — the two-role arrangement in full

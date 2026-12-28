@@ -3,7 +3,7 @@
 A client is chosen by `SPEECH_CLIENT` in `app`, through `speech_factory`.
 This project's own speech service (`speech_client`) is one adapter, any
 OpenAI-compatible speech server (`speech_openai`) another, and `speech_none`
-needs nothing running at all (docs/plans/active/plan-open-source.md, slice 3).
+needs nothing running at all (docs/plans/completed/plan-open-source.md, slice 3).
 
 Each client declares its `SpeechCapabilities`, so a caller asks what this
 bridge can do rather than which client it configured.

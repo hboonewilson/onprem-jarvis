@@ -86,7 +86,7 @@ def test_every_withheld_path_is_tracked() -> None:
     ("path", "withheld"),
     [
         ("docs/plans/active/runbook-open-source-publish.md", True),
-        ("docs/plans/active/plan-open-source.md", False),
+        ("docs/plans/completed/plan-open-source.md", False),
         ("docs/plans/completed/plan-ui-overhaul.md", False),
         ("docs/onprem-jarvis/usertest-iphone-1.md", False),
         ("src/onprem_jarvis/bridge/server.py", False),

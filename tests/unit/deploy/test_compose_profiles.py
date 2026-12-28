@@ -1,6 +1,6 @@
 """`compose.yaml` is the quickstart's contract; these tests hold it to it.
 
-The promise in `docs/plans/active/plan-open-source.md` slice 5 is that a
+The promise in `docs/plans/completed/plan-open-source.md` slice 5 is that a
 stranger runs `docker compose --profile demo up` and gets a spoken reply with
 no GPU, no model download and no API key. Each of those words is an assertion
 here, so the promise cannot quietly stop being true.

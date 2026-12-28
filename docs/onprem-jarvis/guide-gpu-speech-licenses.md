@@ -1,6 +1,6 @@
 # GPU speech: what a user downloads, and under what license
 
-Slice 6 of `docs/plans/active/plan-open-source.md` offers the Qwen/Whisper GPU
+Slice 6 of `docs/plans/completed/plan-open-source.md` offers the Qwen/Whisper GPU
 service as an optional backend. **The repository ships none of its models or
 model code.** A user downloads all three pieces themselves, so our only duty is
 to name each source and its license where they will read it — in

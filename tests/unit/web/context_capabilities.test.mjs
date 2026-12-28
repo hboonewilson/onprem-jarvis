@@ -1,5 +1,5 @@
 // The page shows only the context affordances the backend declares
-// (docs/plans/active/plan-open-source.md, slice 4). Pure view models, so the
+// (docs/plans/completed/plan-open-source.md, slice 4). Pure view models, so the
 // decision is tested without a DOM; `context.css` keys off `vm.context`.
 
 import assert from "node:assert/strict";

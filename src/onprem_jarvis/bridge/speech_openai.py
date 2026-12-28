@@ -2,7 +2,7 @@
 
 Speaches, and anything else serving `POST /v1/audio/speech` and
 `POST /v1/audio/transcriptions`, can replace this project's own speech
-service (docs/plans/active/plan-open-source.md, slice 3).
+service (docs/plans/completed/plan-open-source.md, slice 3).
 
 Two differences from `speech_client` shape this module:
 

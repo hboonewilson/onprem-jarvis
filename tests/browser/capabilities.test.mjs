@@ -1,6 +1,6 @@
 // The Skills and Files affordances appear and disappear in a real browser
 // according to what the backend declares in `hello.ack`
-// (docs/plans/active/plan-open-source.md, slice 4). The pure view model is
+// (docs/plans/completed/plan-open-source.md, slice 4). The pure view model is
 // unit tested; what is checked here is that `context.css` actually hides
 // things, including against the phone sheet's own rules.
 

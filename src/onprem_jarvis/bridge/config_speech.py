@@ -3,7 +3,7 @@
 Split from `config`, which builds the whole `BridgeConfig` and calls the
 parsers here for `SPEECH_CLIENT` and the chosen client's own variables. Laid
 out like `config_agents`, which does the same for `AGENT_BACKEND`
-(docs/plans/active/plan-open-source.md, slice 3).
+(docs/plans/completed/plan-open-source.md, slice 3).
 """
 
 from __future__ import annotations
