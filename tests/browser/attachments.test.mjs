@@ -9,7 +9,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { browserUnavailable, openPage } from "./harness.mjs";
+import { browserUnavailable, openPage, waitForReply } from "./harness.mjs";
 
 const BOX = '[data-role="text"]';
 const ATTACH = '[data-role="composer-attach"]';
@@ -87,10 +87,12 @@ describe("attaching a file", async () => {
 
       await rig.page.fill(BOX, "what is in this?");
       await rig.page.keyboard.press("Enter");
-      await rig.page.waitForSelector(AGENT_ENTRY);
-
       // The stub names what it stored, so this is the file the bridge got.
-      assert.match(await rig.page.textContent(AGENT_ENTRY), /I have notes\.md \(7 bytes\)\./);
+      // It says it at the END of a streamed reply, so wait for the text and
+      // not merely for the element: see `waitForReply` for what that cost.
+      const said = await waitForReply(rig.page, AGENT_ENTRY, /I have notes\.md \(7 bytes\)\./);
+
+      assert.match(said, /I have notes\.md \(7 bytes\)\./);
       assert.deepEqual(rig.violations, []);
       assert.deepEqual(rig.errors, []);
     } finally {
@@ -113,11 +115,12 @@ describe("attaching a file", async () => {
 
       await rig.page.fill(BOX, "got it?");
       await rig.page.keyboard.press("Enter");
-      await rig.page.waitForSelector(AGENT_ENTRY);
-
       // The stub counts what it actually received, so this is the whole file
-      // and not merely an upload that reported itself finished.
-      assert.match(await rig.page.textContent(AGENT_ENTRY), /I have big\.bin \(10240 bytes\)\./);
+      // and not merely an upload that reported itself finished. Streamed, so
+      // wait for the text rather than for the element.
+      const said = await waitForReply(rig.page, AGENT_ENTRY, /I have big\.bin \(10240 bytes\)\./);
+
+      assert.match(said, /I have big\.bin \(10240 bytes\)\./);
     } finally {
       await rig.close();
     }

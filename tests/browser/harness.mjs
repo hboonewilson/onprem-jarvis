@@ -101,3 +101,39 @@ export async function openPage({ capabilities, microphone = false } = {}) {
     },
   };
 }
+
+/**
+ * Wait for a streamed agent reply to finish arriving, then return its text.
+ *
+ * `page.waitForSelector(".entry-agent .entry-text")` is not enough, and the
+ * difference is invisible until it is not. The reply is streamed: the element
+ * appears when the first chunk lands and fills in afterwards, so reading
+ * `textContent` straight after the selector resolves reads a half-written
+ * reply. Two tests in `attachments.test.mjs` asserted on text the stub only
+ * says at the very end, and CI had been failing on them since at least
+ * 2026-12-05 with
+ *
+ *     Input: 'You said: what is in this?. This is the stub bridge. I have '
+ *
+ * cut off exactly where the next chunk would have continued. Nothing local
+ * caught it: `scripts/check.sh` runs `tests/unit/web/`, never this folder,
+ * because of that ~680 MB Chromium, and this suite skips itself when
+ * Playwright is absent. CI was the only place it ran, and nobody read it.
+ *
+ * @param {import("playwright").Page} page The rig's page.
+ * @param {string} selector The element the reply is written into.
+ * @param {string|RegExp} want Text the finished reply must contain or match.
+ * @returns {Promise<string>} The element's text once `want` is in it.
+ */
+export async function waitForReply(page, selector, want) {
+  const source = want instanceof RegExp ? want.source : null;
+  const flags = want instanceof RegExp ? want.flags : null;
+  await page.waitForFunction(
+    ([sel, literal, pattern, patternFlags]) => {
+      const text = document.querySelector(sel)?.textContent ?? "";
+      return pattern === null ? text.includes(literal) : new RegExp(pattern, patternFlags).test(text);
+    },
+    [selector, source === null ? want : null, source, flags],
+  );
+  return page.textContent(selector);
+}
