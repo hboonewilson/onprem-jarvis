@@ -52,7 +52,7 @@ ls -1 .env deploy/bridge/.env 2>/dev/null       # which env files exist
 | `onprem-jarvis-bridge-1` | `.env` at the root | `docker compose` |
 | `bridge-bridge-1` | `deploy/bridge/.env` | `docker compose -f deploy/bridge/compose.yaml` |
 
-A new install is the first row: `README.md` has the reader create the root
+A new install is the first row: `docs/QUICKSTART.md` has the reader create the root
 `.env`, and `compose.yaml` calls `deploy/bridge/.env` the pre-2026-11
 location an upgraded checkout keeps. **Do not create the file in the second
 row if it does not already exist.** The bridge reads the root `.env` and then

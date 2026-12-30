@@ -25,7 +25,7 @@ with **`deploy/RELAY-HOST-SETUP.md`**; everything below applies to either.
 ## 0. Where the compose file and the `.env` live now
 
 There is **one** compose file, `compose.yaml` at the repository root, with
-profiles for the demo and local-model setups (`README.md`, "Quickstart"). The
+profiles for the demo and local-model setups (`docs/QUICKSTART.md`). The
 OpenClaw deployment this runbook describes is the profile-less one: plain
 `docker compose up -d --build` starts the bridge and nothing else, exactly as
 before.
@@ -84,7 +84,7 @@ $EDITOR deploy/bridge/.env
 uses the `-f deploy/bridge/compose.yaml` form and §0 explains why those two
 must match.
 
-**If you already ran the quickstart in `README.md`, you have a root `.env`
+**If you already ran the quickstart in `docs/QUICKSTART.md`, you have a root `.env`
 too.** You now have two env files and two Compose projects. Nothing warns
 you: the bridge reads both, `deploy/bridge/.env` wins a duplicate key, and
 the five substituted variables come from whichever file sits beside the

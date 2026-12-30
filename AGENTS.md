@@ -18,6 +18,7 @@ are maintained normally. `ARCHITECTURE.md` §2 gives the full rule.
 | Need | Go to |
 | --- | --- |
 | Layout, imports, GPU rules, the `web/` exemption | `ARCHITECTURE.md` |
+| Setting it up, from a clone to a spoken reply | `docs/QUICKSTART.md` |
 | What to build and why | `docs/onprem-jarvis/spec-v0-1.md` |
 | What the host roles mean | `docs/design/design-host-role-names.md` |
 | Bringing it up on the GPU host | `deploy/GPU-HOST-SETUP.md` |
@@ -26,6 +27,7 @@ are maintained normally. `ARCHITECTURE.md` §2 gives the full rule.
 | Turning traces on, and what they cannot tell you | `deploy/tracing/RUNBOOK.md` |
 | Keeping the bridge's log through a rebuild, and for 90 days | `deploy/logging/RUNBOOK.md` |
 | Why playback must stay out of the microphone's way on iOS | `docs/design/design-ios-audio-session.md` |
+| Why only `tailscale serve` may front the bridge | `docs/design/design-bridge-trust-model.md` |
 | Testing from a laptop browser | `deploy/LAPTOP-SETUP.md` |
 | The browser client and its core | `web/README.md`, `web/core/README.md` |
 | The Obsidian plug-in | `clients/obsidian/README.md`, `clients/obsidian/TESTING.md` |
