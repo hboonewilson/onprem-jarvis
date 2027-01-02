@@ -110,7 +110,7 @@ $EDITOR deploy/bridge/.env
 
 `deploy/bridge/.env`, not the root, because the bring-up below uses the
 `-f deploy/bridge/compose.yaml` form. If you also have a root `.env` from the
-`README.md` quickstart, read `deploy/bridge/RUNBOOK.md` §0 first: two env
+`docs/QUICKSTART.md` quickstart, read `deploy/bridge/RUNBOOK.md` §0 first: two env
 files is a silent failure, not an error.
 
 `.env.example` ships as the demo configuration, so four lines have to change

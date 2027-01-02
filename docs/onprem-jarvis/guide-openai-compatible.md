@@ -406,7 +406,7 @@ model there competes with it for memory (part 10).
   `docs/design/design-speech-client-modes.md` is the design.
 - **The quickstart is done too** (slice 5, 2026-11-04): Ollama plus a CPU
   speech server in one `docker compose --profile local up`, and an echo agent
-  with a stub speech service in `--profile demo`. The root `README.md` has
+  with a stub speech service in `--profile demo`. `docs/QUICKSTART.md` has
   the path.
 
 ## 12. Glossary
